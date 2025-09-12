@@ -11,6 +11,7 @@ const COLORS = {
 export default function RingPreview({ width, height }: { width:number; height:number }){
   const { ring, idx, spokes } = useGame(s=>({ ring:s.ring, idx:s.idx, spokes: s.spokes }))
   const nodes = useMemo(()=>{
+    if (!ring || ring.length === 0) return []
     const N = ring.length
     const half = Math.floor(spokes/2)
     const res: { type: keyof typeof COLORS; a:number }[] = []

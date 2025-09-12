@@ -6,10 +6,9 @@ import RingPreview from './RingPreview'
 import Controls from './Controls'
 
 export default function App(){
-  const { init } = useGame()
   const [wh, setWH] = useState({ w: window.innerWidth, h: window.innerHeight })
   useEffect(()=>{
-    init()
+    useGame.getState().init()
     const onResize = ()=> setWH({ w: window.innerWidth, h: window.innerHeight })
     window.addEventListener('resize', onResize)
     return ()=> window.removeEventListener('resize', onResize)
